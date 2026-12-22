@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Tempo – Adaptive Download Manager",
+  "description": "Find download links on a page, manage Chrome downloads and test whether parallel requests save time.",
+  "version": "2.0.0",
+  "minimum_chrome_version": "123",
+  "icons": { "16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png" },
+  "action": { "default_title": "Find downloads on this page" },
+  "permissions": ["contextMenus", "storage", "activeTab", "scripting"],
+  "optional_permissions": ["downloads", "downloads.open"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": { "service_worker": "menu.js" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; img-src 'self' data:; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}

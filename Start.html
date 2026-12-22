@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Set up Tempo for Chrome</title>
+  <link rel="icon" href="Tempo/icon32.png">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;color:#141f3e;background:radial-gradient(ellipse at 68% 15%,#e9efff,transparent 58%),linear-gradient(180deg,#fafdff,#f3f6fe);font:16px/1.53 "Segoe UI Variable","Segoe UI",sans-serif;min-height:100vh}
+    main{max-width:854px;margin:auto;padding:clamp(20px,5vh,64px) 25px 32px}
+    .brand{display:flex;align-items:center;font-size:28px;font-weight:800;letter-spacing:-1.3px;font-style:italic;gap:10px}
+    .brand img{width:37px;height:37px}
+    .brand span{font-size:14px;letter-spacing:0;font-weight:500;font-style:normal;color:#596789;margin-left:auto}
+    h1{font-size:clamp(32px,5.6vw,50px);letter-spacing:-.05em;line-height:1.08;margin:34px 0 14px}
+    strong,a{color:#3049d9}
+    p{margin:6px 0;color:#526282}
+    article{margin:24px 0;background:white;box-shadow:0 12px 40px #2c438410;border:1px solid #dfe5f2;padding:4px 28px;border-radius:22px}
+    section{display:grid;grid-template-columns:38px 1fr;gap:18px;padding:22px 0}
+    section+section{border-top:1px solid #e6ecfa}
+    .n{display:grid;place-items:center;background:#edf1ff;color:#344dea;width:38px;height:38px;font-size:18px;font-weight:700;border-radius:50%}
+    h2{margin:0;font-size:19px;letter-spacing:-.4px}
+    section>div{min-width:0}
+    .row{display:flex;gap:10px;margin-top:12px}
+    input{border:1px solid #d3ddf2;background:#f8faff;border-radius:10px;padding:11px 13px;font:14px Consolas,monospace;color:#243564;min-width:0;flex:1}
+    button{padding:10px 18px;font:600 14px "Segoe UI",sans-serif;background:#354df1;border:0;color:white;border-radius:10px;cursor:pointer;min-width:156px}
+    button:hover{background:#1b33c4}
+    a{font-weight:600;text-decoration:none}
+    a:hover{text-decoration:underline}
+    footer{font-size:14px}
+    @media(max-width:600px){main{padding:22px 15px}article{padding:0 17px}section{gap:10px;grid-template-columns:30px 1fr}.n{width:30px;height:30px}.row{flex-direction:column}input{flex:auto}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="Tempo/icon48.png" alt="">Tempo<span>Chrome extension · 2.0</span></div>
+  <h1>Set up <strong>Tempo for Chrome</strong></h1>
+<p>Extract the entire ZIP into a folder you plan to keep. Open this page from that folder to get the correct extension path.</p>
+<article>
+<section><span class="n">1</span><div><h2>Open Chrome extensions</h2>
+<p>Paste this address into a new Chrome tab and press Enter.</p>
+<div class="row"><input id="address" readonly aria-label="Chrome extensions address" value="chrome://extensions"><button data-for="address">Copy address</button></div></div></section>
+<section><span class="n">2</span><div><h2>Load the Tempo folder</h2>
+<p>Enable <b>Developer mode</b> and select <b>Load unpacked</b>. Choose the <b>Tempo</b> folder containing manifest.json. On Windows, paste this path into the folder picker’s address bar, press Enter, then click <b>Select Folder</b>.</p>
+<div class="row"><input id="folder" readonly aria-label="Extension folder" value="Tempo"><button data-for="folder">Copy path</button></div>
+<p>If you already loaded this folder, finish any active transfers before reloading the extension.</p></div></section>
+<section><span class="n">3</span><div><h2>Find your first download</h2>
+<p>Open a trusted download page, such as the <a target="_blank" rel="noopener noreferrer" href="https://www.python.org/ftp/python/3.13.5/">Python release archive ↗</a>. Click the puzzle icon in Chrome and choose <b>Tempo</b>. Select a file to check it. You decide whether to start the download.</p>
+<p>For a button that requires a form or sign-in, choose <b>Show button</b> and finish on the original site. Then open <b>Chrome downloads</b> in Tempo.</p></div></section>
+</article><footer><p>Tempo runs in your browser. You can revoke optional access in <b>Manage permissions</b>.</p>
+<p><a href="Tempo/index.html">Try the standalone page</a> on sites that allow cross-origin requests.</p></footer>
+</main>
+<script>
+  const folder=document.getElementById('folder');
+  let path=decodeURIComponent(new URL('./Tempo',location.href).pathname);
+  if(/^\/[a-z]:\//i.test(path)) path=path.slice(1).replaceAll('/','\\');
+  folder.value=path;
+  document.querySelectorAll('button').forEach(button=>{
+    button.addEventListener('click',async()=>{
+      const field=document.getElementById(button.dataset.for);
+      const old=button.textContent;
+      try{
+        await navigator.clipboard.writeText(field.value);
+        button.textContent='Copied ✓';
+      } catch {
+        field.focus();field.select();button.textContent='Press Ctrl + C';
+      }
+      setTimeout(()=>button.textContent=old,2000);
+    });
+  });
+  document.querySelectorAll('input').forEach(i=>i.onclick=()=>i.select());
+</script>
+</body></html>

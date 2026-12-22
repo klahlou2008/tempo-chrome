@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Tempo · Download manager</title>
+  <link rel="icon" href="icon32.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="finder.js" defer></script>
+  <script src="transfer.js" defer></script>
+  <script src="browser.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6C12.2 12.4 12 13 12 14m0 3h.01"/></symbol>
+  <symbol id="chain" viewBox="0 0 24 24"><path d="m9 15 6-6m-5.8.1L12.9 5a4.5 4.5 0 1 1 6.4 6.4l-3.8 3.8M8.5 8.8l-3.8 3.8A4.5 4.5 0 0 0 11.1 19l3.7-3.8"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M9 14h6m-6 4h4"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1.5"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 12h6m-6 4h4"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+  <symbol id="speed" viewBox="0 0 24 24"><path d="M3.3 18a10 10 0 1 1 17.4 0zM12 14l4-6"/><circle cx="12" cy="14" r="1"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><svg viewBox="0 0 50 42" aria-hidden="true"><path fill="#354cff" d="M10 3h39l-3.8 11H31L22.5 39H9l8.4-25H6.3z"/><path fill="#798eff" d="M4.6 19H13L10 28H1.5z"/></svg>Tempo</div>
+    <button class="plain" id="guide"><svg class="ico"><use href="#help"/></svg>Quick guide</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro" id="intro">
+    <div class="lead">
+      <h1>Find downloads.<br><em>Save time.</em></h1>
+      <p id="subtitle">Paste a website address. Tempo finds downloads and checks whether parallel requests could help.</p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="top" x1="0" x2=".95" y1="0" y2="1">
+            <stop stop-color="#f8ffff"/><stop offset=".49" stop-color="#e4edff"/><stop offset="1" stop-color="#b3c9ff"/>
+          </linearGradient>
+          <linearGradient id="rim"><stop stop-color="#93b3fd"/><stop offset=".14" stop-color="#e7f2ff"/><stop offset=".41" stop-color="#b7cdff"/><stop offset=".53" stop-color="white"/><stop offset=".67" stop-color="#779afc"/><stop offset=".98" stop-color="#aecaff"/><stop offset="1" stop-color="#f2faff"/></linearGradient>
+          <linearGradient id="under" x1="0" x2=".6" y1=".1" y2="1"><stop stop-color="#8baaff"/><stop offset=".7" stop-color="#bcd1ff"/><stop offset="1" stop-color="#e7f4ff"/></linearGradient>
+          <linearGradient id="blue" x1=".09" x2=".8" y1="0" y2="1"><stop stop-color="#889fff"/><stop offset=".37" stop-color="#4969ff"/><stop offset=".8" stop-color="#2242f2"/><stop offset="1" stop-color="#1b2ddd"/></linearGradient>
+          <linearGradient id="edge" x1="0" x2="1" y1=".2" y2=".5"><stop stop-color="#2736bd"/><stop offset=".45" stop-color="#18269e"/><stop offset=".68" stop-color="#081bba"/><stop offset="1" stop-color="#5a7cff"/></linearGradient>
+          <radialGradient id="halo"><stop stop-color="#7c98ff" stop-opacity=".48"/><stop offset="1" stop-color="#a8bdff" stop-opacity="0"/></radialGradient>
+          <filter id="soft" x="-60%" y="-90%" width="220%" height="270%"><feGaussianBlur stdDeviation="10"/></filter>
+          <path id="tile" d="M108 175 Q91 167 109 158 L221 106 Q238 98 257 106 L366 152 Q386 161 367 171 L255 224 Q236 233 218 225Z"/>
+          <path id="side" d="M100 166v12q0 5 9 10l109 49q18 9 37 0l112-53q9-4 9-11v-13l-124 51-125-46Z"/>
+          <g id="layer"><use href="#side" fill="url(#rim)" stroke="#9ebafa"/><use href="#tile" stroke="white" stroke-width="1.8" fill="url(#under)"/></g>
+          <path id="arrow" d="M199 49q0-6 7-7l47-7q7-1 7 6v69l32-5q10-2 5 8l-61 80q-5 7-11 1l-61-62q-7-7 4-9l31-5z"/>
+        </defs>
+        <ellipse cx="241" cy="196" rx="206" ry="140" fill="url(#halo)"/>
+        <g fill="none" stroke="#90aafa" stroke-width="1.2">
+          <path stroke-dasharray="4 6" d="M91 245C-87 254 271 14 389 71c36 17-11 65-42 85M75 186c-44-35-16-98 77-113M336 193c83 25 96 65 34 79-47 10-94 1-140-18"/>
+        </g>
+        <ellipse cx="241" cy="274" rx="121" ry="29" fill="#627ee7" opacity=".22" filter="url(#soft)"/>
+        <use href="#layer" y="63" opacity=".77"/><use href="#layer" y="34" opacity=".93"/>
+        <use href="#side" fill="url(#rim)" stroke="#a8c1fd"/>
+        <use href="#tile" fill="url(#top)" stroke="white" stroke-width="2.2"/>
+        <path d="M126 168 232 119l114 43-108 50Z" fill="none" stroke="white" opacity=".9"/>
+        <ellipse cx="235" cy="174" rx="58" ry="18" filter="url(#soft)" fill="#3155ff" opacity=".42"/>
+        <g fill="none" stroke-linecap="round" stroke-width="5">
+          <path d="M154 65v36M174 37v38M322 60v28M339 91v27" stroke="#b3c7ff"/>
+          <path d="M174 92v11M322 108v22" stroke="#7996ff"/>
+        </g>
+        <path d="M203 43l50-8 20 9q6 2 6 9v49l15 3 19 9q8 4 2 11l-59 80q-5 6-12 2l-19-11 9-60-47 5-23-9 44-6z" fill="url(#edge)"/>
+        <use href="#arrow" fill="url(#blue)" stroke="#6383ff" stroke-width="1.4"/>
+        <path d="m205 44 48-7M167 126l34-5" stroke="#b9d1ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <g fill="#4465f2"><path d="M86 89q0 14 14 14-14 0-14 14 0-14-14-14 14 0 14-14M396 192q0 12 12 12-12 0-12 12 0-12-12-12 12 0 12-12"/><circle cx="371" cy="69" r="5"/><circle cx="79" cy="244" r="5"/></g>
+      </svg>
+    </div>
+  </section>
+  <section class="card" id="setup">
+    <nav class="tabs" aria-label="Source">
+      <button id="webTab" aria-pressed="true"><svg class="ico"><use href="#chain"/></svg>Website or file</button>
+      <button id="chromeTab" aria-pressed="false"><svg class="ico"><use href="#down"/></svg>Chrome downloads</button>
+    </nav>
+    <form id="form" novalidate>
+      <div class="fields">
+        <div class="input"><svg class="ico"><use href="#chain"/></svg>
+          <input id="link" type="url" aria-label="Website or file URL" autocomplete="off" spellcheck="false" placeholder="example.com/downloads or a direct file link" aria-describedby="hint">
+          <button type="button" class="paste" id="paste" title="Paste link"><svg class="ico"><use href="#copy"/></svg><span>Paste</span></button>
+        </div>
+        <button id="check" class="primary" type="submit"><span>Check link</span><svg class="ico"><use href="#right"/></svg></button>
+      </div>
+      <div class="settings">
+        <span id="hint">You choose which file to download before it starts.</span>
+        <label class="mode"><svg class="ico"><use href="#speed"/></svg><select id="mode" aria-label="Download mode">
+          <option value="0">Automatic</option><option value="1">1 request</option><option value="2">2 requests</option><option value="4">4 requests</option>
+        </select></label>
+      </div>
+    </form>
+    <div id="notice" role="status" hidden><span id="message"></span> <a id="regular" hidden target="_blank" rel="noopener noreferrer">Open in Chrome ↗</a></div>
+    <div id="results" hidden>
+      <div class="resultHead"><div><h2 id="found" aria-live="polite"></h2><small id="foundOn"></small></div>
+        <button id="liveScan" class="secondary">Scan in tab</button></div>
+      <p id="scanHint"></p>
+      <input id="filter" type="search" placeholder="Filter by filename or platform" aria-label="Filter results" hidden>
+      <div id="matches"></div>
+    </div>
+    <section id="chromePanel" hidden>
+      <div class="resultHead"><div><h2>Downloads in Chrome</h2><small id="historyHint">Active and recent downloads</small></div>
+        <button id="refresh" class="secondary">Refresh</button></div>
+      <p id="feedback" role="status" hidden></p>
+      <div id="historyList"></div>
+      <button id="grant" class="primary" hidden>Show downloads</button>
+      <p class="fineprint">Resume keeps your progress in Chrome. A new Tempo download starts from zero and leaves the original untouched.</p>
+    </section>
+  </section>
+  <section class="card" id="task" hidden>
+    <div class="filebar">
+      <div class="fileicon"><svg class="ico"><use href="#file"/></svg></div>
+      <div class="filetext"><strong id="name"></strong><small id="source"></small></div>
+      <span class="badge" id="badge" role="status"></span>
+    </div>
+    <div id="meter" hidden>
+      <div class="track"><div id="fill"></div></div>
+      <div class="meta"><span id="portion"></span><strong id="percent"></strong></div>
+      <div class="numbers">
+        <div><small id="rateLabel">Speed</small><strong id="rate"></strong></div>
+        <div><small id="timeLabel">Remaining</small><strong id="eta"></strong></div>
+        <div><small>Active requests</small><strong id="streams"></strong></div>
+      </div>
+      <canvas id="graph" height="94" aria-label="Speed over the last 45 seconds"></canvas>
+    </div>
+    <p id="state" role="status"></p>
+    <p id="originNote" class="warning" hidden></p>
+    <div class="actions">
+      <button class="secondary" id="reset">Back</button>
+      <button class="secondary" id="native" hidden>Download with Chrome</button>
+      <button class="primary" id="start">Save and start</button>
+      <button class="primary" id="pause" hidden>Pause</button>
+    </div>
+  </section>
+  <footer>
+    <span><svg class="ico"><use href="#lock"/></svg>Directly from the source to your device</span>
+    <button id="install" class="inline">Set up Chrome extension</button>
+    <button id="revoke" class="inline" hidden>Manage permissions</button>
+  </footer>
+</main>
+<dialog id="helpBox" aria-labelledby="modalHeading">
+  <div class="bar"><h2 id="modalHeading">Quick guide</h2><button class="plain close" aria-label="Close"><svg class="ico"><use href="#x"/></svg></button></div>
+  <div id="guideText">
+    <ol>
+      <li><b>Find a file.</b> Paste a website address or click the Tempo icon on the page. Direct file links work too.</li>
+      <li><b>Pick a result.</b> Check the source and file. Use “Show button” to complete forms and sign in on the original site.</li>
+      <li><b>Confirm the download.</b> Choose “Save and start” for parallel transfers. Keep this tab open even when paused. For files handled by Chrome, you can open supported installers after completion.</li>
+    </ol>
+    <h3>When is it faster?</h3>
+    <p>Tempo compares one request with four. It keeps up to four when the measured gain reaches 12%. Otherwise, extra requests finish their current parts. You can also pick a fixed limit.</p>
+    <p>Parallel requests offer little benefit if your connection is already full. Use the original site for sign-ins and one-time links. Under “Chrome downloads” you can resume in Chrome or check a link for a fresh start. Only use sources you trust.</p>
+    <p id="browserNote">Local pages can only read responses the server allows. The extension can request access to a specific site.</p>
+  </div>
+  <div id="how" hidden>
+    <p>Use the Chrome extension to scan open pages, find buttons and manage active downloads.</p>
+    <ol>
+      <li>Open <code>chrome://extensions</code>.</li>
+      <li>Turn on <b>Developer mode</b> and choose <b>Load unpacked</b>.</li>
+      <li>Select the <b>Tempo</b> folder containing this page and <code>manifest.json</code>. Keep that folder in place.</li>
+      <li>Open a site and use the extensions menu to select <b>Tempo</b>. You can also right-click and choose <b>Find downloads on this page</b>.</li>
+    </ol>
+    <button class="secondary" id="copyPath" hidden>Copy folder path</button>
+    <p>Remove Tempo from the same Chrome settings page. The standalone page works on sites that allow cross-origin access.</p>
+  </div>
+  <div id="sites" hidden>
+    <p>Permissions apply across all Tempo tabs. Wait until related downloads finish before removing access.</p>
+    <div id="hosts"></div>
+  </div>
+</dialog>
+</body>
+</html>
